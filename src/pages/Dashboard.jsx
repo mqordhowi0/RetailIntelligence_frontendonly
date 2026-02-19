@@ -3,10 +3,20 @@ import { Link } from 'react-router-dom';
 import { getDatasets } from '../utils/storage';
 import { runForecast } from '../utils/aiEngine';
 import { Chart } from 'react-chartjs-2';
-import { Chart as ChartJS, CategoryScale, LinearScale, PointElement, LineElement, BarElement, Title, Tooltip, Legend, Filler } from 'chart.js';
 
-ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, BarElement, Title, Tooltip, Legend, Filler);
+// 👇 TAMBAHKAN LineController dan BarController DI SINI 👇
+import { 
+    Chart as ChartJS, CategoryScale, LinearScale, PointElement, LineElement, BarElement, 
+    LineController, BarController, // <--- INI TAMBAHANNYA
+    Title, Tooltip, Legend, Filler 
+} from 'chart.js';
 
+// 👇 DAFTARKAN JUGA DI SINI 👇
+ChartJS.register(
+    CategoryScale, LinearScale, PointElement, LineElement, BarElement, 
+    LineController, BarController, // <--- INI TAMBAHANNYA
+    Title, Tooltip, Legend, Filler
+);
 const Dashboard = () => {
     const [activeData, setActiveData] = useState(null);
     const [analysis, setAnalysis] = useState(null);
