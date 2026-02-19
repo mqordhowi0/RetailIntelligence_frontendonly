@@ -16,9 +16,14 @@ const Navbar = () => {
                     
                     {/* LOGO & BRAND */}
                     <div className="flex items-center gap-4">
-                        <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-xl flex items-center justify-center text-white text-xl shadow-lg shadow-blue-200">
-                            🚀
-                        </div>
+                        {/* 👇 UBAH BAGIAN INI 👇 */}
+                        <img 
+                            src="/predixi-logo.png" 
+                            alt="Predixi Logo" 
+                            className="w-12 h-12 object-contain drop-shadow-md" 
+                        />
+                        {/* 👆 ---------------- 👆 */}
+                        
                         <div>
                             <div className="flex items-center gap-2">
                                 <span className="text-xl font-extrabold text-gray-800 tracking-tight">Predixi</span>

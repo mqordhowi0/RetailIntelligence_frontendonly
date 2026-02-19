@@ -84,8 +84,35 @@ const Dashboard = () => {
     const toggleLine = (label) => setHiddenLines(prev => ({ ...prev, [label]: !prev[label] }));
     const formatNumber = (num) => new Intl.NumberFormat('id-ID', { maximumFractionDigits: 2 }).format(num);
 
-    if (!activeData || !analysis) return <div className="p-10 text-center">Belum ada data aktif.</div>;
+    if (!activeData || !analysis) {
+        return (
+            <div className="flex flex-col items-center justify-center min-h-[75vh] text-center p-6 animate-fade-in">
+                <div className="bg-white p-12 rounded-3xl shadow-xl border border-gray-100 max-w-lg relative overflow-hidden">
+                    {/* Hiasan Cahaya di Background */}
+                    <div className="absolute top-0 right-0 w-40 h-40 bg-blue-100 rounded-full mix-blend-multiply filter blur-2xl opacity-70"></div>
+                    <div className="absolute bottom-0 left-0 w-40 h-40 bg-purple-100 rounded-full mix-blend-multiply filter blur-2xl opacity-70"></div>
 
+                    <div className="relative z-10">
+                        {/* Menampilkan Logo di Welcome Screen */}
+                        <img 
+                            src="/predixi-logo.png" 
+                            alt="Predixi Logo" 
+                            className="w-28 h-28 mx-auto mb-6 object-contain drop-shadow-xl animate-bounce-slow" 
+                        />
+                        
+                        <h2 className="text-3xl font-extrabold text-gray-800 mb-4">Selamat Datang di Predixi</h2>
+                        <p className="text-gray-500 mb-8 leading-relaxed">
+                            Sistem belum mendeteksi dataset yang aktif.<br/>
+                            Silakan upload dan proses data CSV Anda untuk mulai mendapatkan insight masa depan.
+                        </p>
+                        <Link to="/data" className="inline-flex items-center justify-center px-8 py-4 text-base font-bold text-white transition-all duration-200 bg-blue-600 border border-transparent rounded-full shadow-lg hover:bg-blue-700 hover:scale-105">
+                            <i className="fas fa-rocket me-2"></i> Mulai Sekarang
+                        </Link>
+                    </div>
+                </div>
+            </div>
+        );
+    }
     // --- LOGIKA DATA GRAFIK ---
     const getChartData = () => {
         // Tentukan Label Sumbu X yang aktif (Bisa Date, Sequence, atau Fitur X itu sendiri)
