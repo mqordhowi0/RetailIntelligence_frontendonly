@@ -22,8 +22,4 @@ Predixi adalah aplikasi web inovatif yang memungkinkan pengguna melakukan analis
 * **Data Parsing:** `papaparse`
 * **Charting:** `react-chartjs-2`, `Chart.js`
 
-## 🚀 Cara Instalasi & Menjalankan (Development)
 
-1. Clone repository ini:
-   ```bash
-   git clone [https://github.com/username_github_kamu/predixi.git](https://github.com/username_github_kamu/predixi.git)
